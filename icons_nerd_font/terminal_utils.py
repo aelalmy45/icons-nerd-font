@@ -1,5 +1,5 @@
 import shutil as terminal
-import sys
+import subprocess as sp
 
 
 def get_terminal_size():
@@ -14,8 +14,7 @@ def get_page_size():
 
 
 def clear_screen():
-    sys.stdout.write("\033[2J\033[H")
-    sys.stdout.flush()
+    sp.run("clear", shell=True, check=False)
 
 
 def format_result(glyph, selected=False):
